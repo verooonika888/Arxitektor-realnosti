@@ -18,11 +18,12 @@
             theme: {
                 extend: {
                     colors: {
+                        goldBright: '#ffd875',
                         goldAccent: '#e5a93c',
-                        goldHover: '#cf9228',
-                        goldLight: '#f6d389',
-                        darkBg: '#0b0a09',
-                        darkCard: '#151311',
+                        goldDeep: '#b87b1e',
+                        goldMuted: '#d8be92',
+                        beigeBase: '#251c14',
+                        beigeWarm: '#332519',
                     },
                     fontFamily: {
                         sans: ['Montserrat', 'sans-serif'],
@@ -33,40 +34,53 @@
     </script>
     <style>
         body { 
-            color: #f7f4ef; 
-            background-color: #0b0a09; 
+            color: #fdf6ea; 
+            background-color: #251c14; 
         }
         html { scroll-behavior: smooth; }
         
-        /* Золотистое сияние */
+        /* Градиент настоящего сияющего золота для текста */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fff3cf 0%, #ffd875 35%, #e5a93c 70%, #b87b1e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Золотое мягкое сияние */
         .text-glow-gold { 
-            text-shadow: 0 0 25px rgba(229, 169, 60, 0.75), 0 0 10px rgba(246, 211, 137, 0.9); 
+            text-shadow: 0 0 25px rgba(245, 197, 99, 0.45), 0 0 10px rgba(255, 216, 117, 0.3); 
         }
         .gold-shadow { 
-            box-shadow: 0 4px 35px rgba(229, 169, 60, 0.3); 
+            box-shadow: 0 8px 35px rgba(229, 169, 60, 0.25); 
         }
         
-        /* Стеклянные карточки */
+        /* Роскошные бежево-золотые стеклянные карточки */
         .glass-card { 
-            background: rgba(22, 19, 16, 0.75); 
-            backdrop-filter: blur(14px); 
-            border: 1px solid rgba(229, 169, 60, 0.18); 
+            background: rgba(46, 35, 24, 0.72); 
+            backdrop-filter: blur(16px); 
+            border: 1px solid rgba(245, 205, 115, 0.3); 
+            box-shadow: 0 10px 30px rgba(18, 12, 7, 0.45), inset 0 1px 1px rgba(255, 235, 175, 0.15);
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 216, 117, 0.6);
+            box-shadow: 0 12px 35px rgba(229, 169, 60, 0.2), inset 0 1px 1px rgba(255, 235, 175, 0.25);
         }
         
         /* Стрелки Swiper */
         .swiper-button-next, .swiper-button-prev {
-            color: #e5a93c !important;
-            background: rgba(26, 22, 18, 0.85);
-            width: 42px !important;
-            height: 42px !important;
+            color: #ffd875 !important;
+            background: rgba(46, 35, 24, 0.9);
+            width: 44px !important;
+            height: 44px !important;
             border-radius: 50%;
-            border: 1px solid rgba(229, 169, 60, 0.3);
+            border: 1px solid rgba(245, 205, 115, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
             transition: all 0.3s ease;
         }
         .swiper-button-next:hover, .swiper-button-prev:hover {
             background: #e5a93c;
-            color: #0b0a09 !important;
-            box-shadow: 0 0 15px rgba(229, 169, 60, 0.6);
+            color: #1f150c !important;
+            box-shadow: 0 0 20px rgba(245, 197, 99, 0.6);
         }
         .swiper-button-next:after, .swiper-button-prev:after { 
             font-size: 16px !important; 
@@ -79,15 +93,16 @@
         /* Валидация формы */
         .input-error { 
             border-color: #ef4444 !important; 
-            background-color: rgba(239, 68, 68, 0.08) !important; 
+            background-color: rgba(239, 68, 68, 0.1) !important; 
         }
         .error-message { 
             display: none; 
-            color: #ef4444; 
+            color: #fca5a5; 
             font-size: 0.7rem; 
             margin-top: 4px; 
             text-transform: uppercase; 
             letter-spacing: 0.05em; 
+            font-weight: 600;
         }
         .input-error + .error-message { display: block; }
     </style>
@@ -108,72 +123,72 @@
 </head>
 <body class="font-sans antialiased selection:bg-goldAccent selection:text-black pb-24 md:pb-0 relative overflow-x-hidden"> 
 
-    <!-- ФОНОВЫЕ СВЕТОВЫЕ ЭФФЕКТЫ ДЛЯ ВСЕГО САЙТА -->
-    <div class="fixed inset-0 w-full h-full bg-[#0b0a09] z-[-3]"></div>
-    <div class="fixed top-[-10%] left-1/2 -translate-x-1/2 w-[650px] h-[650px] bg-goldAccent/10 rounded-full blur-[160px] pointer-events-none z-[-2]"></div>
-    <div class="fixed bottom-[-10%] right-[-5%] w-[500px] h-[500px] bg-[#d49432]/10 rounded-full blur-[150px] pointer-events-none z-[-2]"></div>
+    <!-- ФОНОВЫЕ СВЕТОВЫЕ ТЁПЛО-ЗОЛОТЫЕ БЛИКИ -->
+    <div class="fixed inset-0 w-full h-full bg-gradient-to-b from-[#2a1f16] via-[#35271a] to-[#20170f] z-[-3]"></div>
+    <div class="fixed top-[-5%] left-1/2 -translate-x-1/2 w-[750px] h-[750px] bg-gradient-to-b from-[#e5a93c]/20 to-[#9e6f21]/5 rounded-full blur-[150px] pointer-events-none z-[-2]"></div>
+    <div class="fixed bottom-[-10%] right-[-5%] w-[600px] h-[600px] bg-[#d49432]/15 rounded-full blur-[160px] pointer-events-none z-[-2]"></div>
 
-    <!-- ФИКСИРОВАННАЯ КНОПКА ДЛЯ МОБИЛЬНЫХ (IPHONE 14 PRO & OTHERS) -->
-    <div class="fixed bottom-0 left-0 w-full z-50 p-3 bg-black/90 backdrop-blur-md border-t border-goldAccent/30 md:hidden">
-        <button class="open-modal-btn block w-full bg-gradient-to-r from-goldAccent to-[#d49432] text-black font-extrabold text-sm py-3.5 text-center rounded-xl uppercase tracking-wider shadow-[0_0_20px_rgba(229,169,60,0.4)] transition transform active:scale-95">
+    <!-- ФИКСИРОВАННАЯ КНОПКА ДЛЯ МОБИЛЬНЫХ -->
+    <div class="fixed bottom-0 left-0 w-full z-50 p-3 bg-[#20170f]/95 backdrop-blur-md border-t border-goldAccent/35 md:hidden shadow-[0_-5px_25px_rgba(0,0,0,0.5)]">
+        <button class="open-modal-btn block w-full bg-gradient-to-r from-goldBright via-goldAccent to-[#c18221] text-[#1c1309] font-extrabold text-sm py-3.5 text-center rounded-xl uppercase tracking-wider shadow-[0_0_20px_rgba(245,197,99,0.45)] transition transform active:scale-95">
             ХОЧУ НА КУРС
         </button>
     </div>
 
-    <!-- БЛОК 1: ГЕРОЙ-ЭКРАН С ФОТОГРАФИЕЙ НАДЕЖДЫ (N.JPG) И ОРИГИНАЛЬНЫМ ТАЙМЕРОМ -->
-    <header class="relative min-h-[95vh] flex flex-col justify-between pt-8 pb-12 px-4 z-10 border-b border-goldAccent/15 overflow-hidden"
+    <!-- БЛОК 1: ГЕРОЙ-ЭКРАН С ФОТОГРАФИЕЙ НАДЕЖДЫ (N.JPG) И ЗОЛОТОЙ АТМОСФЕРОЙ -->
+    <header class="relative min-h-[95vh] flex flex-col justify-between pt-8 pb-12 px-4 z-10 border-b border-goldAccent/25 overflow-hidden"
             style="background-image: url('n.jpg'); background-size: cover; background-position: center top;">
         
-        <!-- Затемнение для читаемости текста поверх фото -->
-        <div class="absolute inset-0 bg-gradient-to-b from-[#0b0a09]/45 via-[#0b0a09]/75 to-[#0b0a09] z-0 pointer-events-none"></div>
+        <!-- Тёплое янтарно-бежевое затемнение -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#251c14]/50 via-[#2e2216]/80 to-[#251c14] z-0 pointer-events-none"></div>
 
         <div class="relative z-10 w-full max-w-5xl mx-auto text-center my-auto pt-4 md:pt-8 flex flex-col items-center">
             
-            <div class="inline-flex items-center gap-2 border border-goldAccent/40 bg-black/40 backdrop-blur-md px-4 py-1.5 rounded-full text-goldLight text-[11px] md:text-xs font-semibold tracking-widest uppercase mb-5">
-                <span class="w-2 h-2 rounded-full bg-goldAccent animate-pulse"></span> 5-дневный мини-курс
+            <div class="inline-flex items-center gap-2 border border-goldAccent/50 bg-[#35271a]/85 px-4 py-1.5 rounded-full text-goldBright text-[11px] md:text-xs font-semibold tracking-widest uppercase mb-5 backdrop-blur-md shadow-[0_0_15px_rgba(229,169,60,0.2)]">
+                <span class="w-2 h-2 rounded-full bg-goldBright animate-pulse shadow-[0_0_8px_#ffd875]"></span> 5-дневный мини-курс
             </div>
 
-            <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-4 uppercase text-glow-gold tracking-wide text-white drop-shadow-lg">
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-4 uppercase gold-gradient-text tracking-wide drop-shadow-lg">
                 Архитектор своей реальности
             </h1>
             
-            <p class="text-lg md:text-2xl text-goldLight font-medium max-w-3xl mb-4 tracking-wide drop-shadow-md">
+            <p class="text-lg md:text-2xl text-goldBright font-medium max-w-3xl mb-4 tracking-wide text-glow-gold">
                 Как стать создателем своей реальности за 5 шагов
             </p>
             
-            <div class="text-sm md:text-base text-gray-200 mb-7 font-light max-w-2xl mx-auto leading-relaxed space-y-1.5 drop-shadow">
+            <div class="text-sm md:text-base text-[#e8d7c0] mb-7 font-light max-w-2xl mx-auto leading-relaxed space-y-1.5 drop-shadow">
                 <p>5 уроков, чтобы почувствовать вдохновение, подъём и желание жить и творить</p>
-                <p class="text-xs md:text-sm text-goldAccent font-medium tracking-wide">
+                <p class="text-xs md:text-sm text-goldBright font-medium tracking-wide">
                     · практики внутри · конспекты и разбор алгоритма подсознания ·
                 </p>
             </div>
             
-            <!-- Карточка тарифа с классическим таймером как в index-19 -->
-            <div class="glass-card p-4 rounded-2xl max-w-[280px] md:max-w-sm w-full mx-auto shadow-2xl flex flex-col items-center border border-goldAccent/30">
-                <div class="text-goldAccent text-3xl md:text-4xl font-extrabold drop-shadow-[0_0_15px_rgba(229,169,60,0.6)] leading-none mt-1">
+            <!-- Карточка тарифа с классическим таймером -->
+            <div class="glass-card p-4 rounded-2xl max-w-[280px] md:max-w-sm w-full mx-auto shadow-2xl flex flex-col items-center">
+                <div class="text-goldBright text-3xl md:text-4xl font-extrabold drop-shadow-[0_0_15px_rgba(255,216,117,0.5)] leading-none mt-1">
                     29 €
                 </div>
-                <div class="text-gray-400 text-base md:text-lg font-medium mt-1 mb-2">
+                <div class="text-[#bfa583] text-base md:text-lg font-medium mt-1 mb-2">
                     <strike>100 €</strike>
                 </div>
-                <div class="text-[9px] md:text-[10px] text-gray-300 uppercase tracking-widest mb-1 font-semibold">
+                <div class="text-[9px] md:text-[10px] text-goldMuted uppercase tracking-widest mb-1 font-semibold">
                     до увеличения цены:
                 </div>
 
-                <!-- Оригинальный таймер из index-19 -->
+                <!-- Оригинальный таймер с золотым сиянием -->
                 <div class="flex justify-center gap-2 text-xl md:text-2xl font-bold mb-3 text-white" id="timer">
                     <div class="flex flex-col items-center">
-                        <span id="mins">15</span>
-                        <span class="text-[8px] text-gray-400 font-normal uppercase tracking-widest mt-1">Мин</span>
+                        <span id="mins" class="text-goldBright drop-shadow-[0_0_8px_rgba(245,197,99,0.5)]">15</span>
+                        <span class="text-[8px] text-[#c9b499] font-normal uppercase tracking-widest mt-1">Мин</span>
                     </div>
-                    <div class="pb-1 text-goldAccent">:</div>
+                    <div class="pb-1 text-goldBright">:</div>
                     <div class="flex flex-col items-center">
-                        <span id="secs">00</span>
-                        <span class="text-[8px] text-gray-400 font-normal uppercase tracking-widest mt-1">Сек</span>
+                        <span id="secs" class="text-goldBright drop-shadow-[0_0_8px_rgba(245,197,99,0.5)]">00</span>
+                        <span class="text-[8px] text-[#c9b499] font-normal uppercase tracking-widest mt-1">Сек</span>
                     </div>
                 </div>
 
-                <button class="open-modal-btn block w-full bg-gradient-to-r from-goldAccent to-[#d49432] hover:brightness-110 text-black font-extrabold text-xs md:text-sm py-2.5 px-4 rounded-xl uppercase tracking-wider transition transform hover:scale-105 shadow-[0_0_15px_rgba(229,169,60,0.4)]">
+                <button class="open-modal-btn block w-full bg-gradient-to-r from-goldBright via-goldAccent to-[#c18221] hover:brightness-110 text-[#1a1208] font-extrabold text-xs md:text-sm py-3 px-4 rounded-xl uppercase tracking-wider transition transform hover:scale-105 shadow-[0_0_20px_rgba(245,197,99,0.45)]">
                     ХОЧУ НА КУРС
                 </button>
             </div>
@@ -181,8 +196,8 @@
         </div>
     </header>
 
-    <!-- БЛОК 2: КАРТИНКА «ДВЕ ДОРОГИ» НА ВЕСЬ ЭКРАН (БЕЗ РАМОК, БЕЗ ОБРЕЗКИ, ВШИТА В САЙТ, БЕЗ КНОПКИ) -->
-    <section class="w-full relative z-10 border-b border-goldAccent/15 bg-black p-0 m-0 flex justify-center">
+    <!-- БЛОК 2: КАРТИНКА «ДВЕ ДОРОГИ» НА ВЕСЬ ЭКРАН (ИДЕАЛЬНОЕ СЛИЯНИЕ С БЕЖЕВО-ЗОЛОТЫМ ФОНОМ) -->
+    <section class="w-full relative z-10 border-b border-goldAccent/20 bg-[#1a130b] p-0 m-0 flex justify-center shadow-2xl">
         <div class="w-full max-w-4xl flex justify-center">
             <img 
                 src="roads-bg.jpg" 
@@ -193,91 +208,91 @@
         </div>
     </section>
 
-    <!-- БЛОК 3: ЧТО ИЗМЕНИТСЯ -->
-    <section class="py-20 px-4 relative z-10 border-b border-goldAccent/15 bg-black/40">
+    <!-- БЛОК 3: ЧТО ИЗМЕНИТСЯ (ТЕПЛЫЙ ЗОЛОТОЙ ДИЗАЙН) -->
+    <section class="py-20 px-4 relative z-10 border-b border-goldAccent/20 bg-[#2b2016]/50">
         <div class="max-w-5xl mx-auto">
             
             <div class="text-center mb-16">
-                <div class="text-xs uppercase tracking-widest text-goldAccent font-semibold mb-2">Трансформация</div>
-                <h2 class="text-2xl md:text-4xl lg:text-5xl font-extrabold text-white uppercase tracking-wider mb-4">
+                <div class="text-xs uppercase tracking-widest text-goldBright font-bold mb-2">Трансформация</div>
+                <h2 class="text-2xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-wider mb-4 gold-gradient-text drop-shadow">
                     Что изменится, когда ты начнёшь <br class="hidden md:block">
-                    <span class="text-goldAccent text-glow-gold">строить свою реальность</span>
+                    строить свою реальность
                 </h2>
-                <p class="text-sm md:text-base text-gray-300 max-w-2xl mx-auto font-light leading-relaxed">
+                <p class="text-sm md:text-base text-[#d8c5ad] max-w-2xl mx-auto font-light leading-relaxed">
                     Это не про «стать другим человеком». Это про то, как ты начинаешь чувствовать и проживать свою жизнь.
                 </p>
             </div>
 
-            <!-- 6 Карточек -->
+            <!-- 6 Карточек с золотым теплом -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
                 
-                <div class="glass-card p-6 rounded-2xl border border-goldAccent/25 hover:border-goldAccent/60 transition duration-300 relative group flex flex-col justify-between">
+                <div class="glass-card p-6 rounded-2xl transition duration-300 relative group flex flex-col justify-between">
                     <div>
-                        <div class="w-10 h-10 rounded-lg bg-goldAccent/15 border border-goldAccent/30 flex items-center justify-center text-goldAccent font-bold text-sm mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-goldAccent/15 border border-goldAccent/40 flex items-center justify-center text-goldBright font-bold text-sm mb-4 shadow-[0_0_10px_rgba(229,169,60,0.25)]">
                             01
                         </div>
                         <h4 class="text-white font-bold text-lg mb-2 leading-snug">Ты почувствуешь, что руль в твоих руках</h4>
-                        <p class="text-gray-300 font-light text-sm leading-relaxed">
+                        <p class="text-[#cfbfa8] font-light text-sm leading-relaxed">
                             Вместо ощущения «со мной что-то происходит» приходит ясность: ты понимаешь, как формируется твоя реальность, и видишь, где можешь на неё влиять.
                         </p>
                     </div>
                 </div>
 
-                <div class="glass-card p-6 rounded-2xl border border-goldAccent/25 hover:border-goldAccent/60 transition duration-300 relative group flex flex-col justify-between">
+                <div class="glass-card p-6 rounded-2xl transition duration-300 relative group flex flex-col justify-between">
                     <div>
-                        <div class="w-10 h-10 rounded-lg bg-goldAccent/15 border border-goldAccent/30 flex items-center justify-center text-goldAccent font-bold text-sm mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-goldAccent/15 border border-goldAccent/40 flex items-center justify-center text-goldBright font-bold text-sm mb-4 shadow-[0_0_10px_rgba(229,169,60,0.25)]">
                             02
                         </div>
                         <h4 class="text-white font-bold text-lg mb-2 leading-snug">Ты начнёшь видеть связи</h4>
-                        <p class="text-gray-300 font-light text-sm leading-relaxed">
+                        <p class="text-[#cfbfa8] font-light text-sm leading-relaxed">
                             Замечаешь, как твои мысли, чувства и отношение к себе отражаются на работе, деньгах и отношениях. То, что раньше казалось случайностью, становится понятным.
                         </p>
                     </div>
                 </div>
 
-                <div class="glass-card p-6 rounded-2xl border border-goldAccent/25 hover:border-goldAccent/60 transition duration-300 relative group flex flex-col justify-between">
+                <div class="glass-card p-6 rounded-2xl transition duration-300 relative group flex flex-col justify-between">
                     <div>
-                        <div class="w-10 h-10 rounded-lg bg-goldAccent/15 border border-goldAccent/30 flex items-center justify-center text-goldAccent font-bold text-sm mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-goldAccent/15 border border-goldAccent/40 flex items-center justify-center text-goldBright font-bold text-sm mb-4 shadow-[0_0_10px_rgba(229,169,60,0.25)]">
                             03
                         </div>
                         <h4 class="text-white font-bold text-lg mb-2 leading-snug">Увидишь, где ты сейчас и куда хочешь</h4>
-                        <p class="text-gray-300 font-light text-sm leading-relaxed">
+                        <p class="text-[#cfbfa8] font-light text-sm leading-relaxed">
                             Появляется точка А и точка Б. И понимание, что мешало двигаться между ними.
                         </p>
                     </div>
                 </div>
 
-                <div class="glass-card p-6 rounded-2xl border border-goldAccent/25 hover:border-goldAccent/60 transition duration-300 relative group flex flex-col justify-between">
+                <div class="glass-card p-6 rounded-2xl transition duration-300 relative group flex flex-col justify-between">
                     <div>
-                        <div class="w-10 h-10 rounded-lg bg-goldAccent/15 border border-goldAccent/30 flex items-center justify-center text-goldAccent font-bold text-sm mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-goldAccent/15 border border-goldAccent/40 flex items-center justify-center text-goldBright font-bold text-sm mb-4 shadow-[0_0_10px_rgba(229,169,60,0.25)]">
                             04
                         </div>
                         <h4 class="text-white font-bold text-lg mb-2 leading-snug">Перестанешь жить в повторяющихся сюжетах</h4>
-                        <p class="text-gray-300 font-light text-sm leading-relaxed">
+                        <p class="text-[#cfbfa8] font-light text-sm leading-relaxed">
                             Видишь сценарии, которые приходили снова и снова, и знаешь, как из них выходить.
                         </p>
                     </div>
                 </div>
 
-                <div class="glass-card p-6 rounded-2xl border border-goldAccent/25 hover:border-goldAccent/60 transition duration-300 relative group flex flex-col justify-between">
+                <div class="glass-card p-6 rounded-2xl transition duration-300 relative group flex flex-col justify-between">
                     <div>
-                        <div class="w-10 h-10 rounded-lg bg-goldAccent/15 border border-goldAccent/30 flex items-center justify-center text-goldAccent font-bold text-sm mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-goldAccent/15 border border-goldAccent/40 flex items-center justify-center text-goldBright font-bold text-sm mb-4 shadow-[0_0_10px_rgba(229,169,60,0.25)]">
                             05
                         </div>
                         <h4 class="text-white font-bold text-lg mb-2 leading-snug">Станешь честнее с собой, и станет легче</h4>
-                        <p class="text-gray-300 font-light text-sm leading-relaxed">
+                        <p class="text-[#cfbfa8] font-light text-sm leading-relaxed">
                             Когда перестаёшь приукрашивать и прибеднять даже в мелочах, в жизни проявляется то, что раньше проходило мимо.
                         </p>
                     </div>
                 </div>
 
-                <div class="glass-card p-6 rounded-2xl border border-goldAccent/25 hover:border-goldAccent/60 transition duration-300 relative group flex flex-col justify-between">
+                <div class="glass-card p-6 rounded-2xl transition duration-300 relative group flex flex-col justify-between">
                     <div>
-                        <div class="w-10 h-10 rounded-lg bg-goldAccent/15 border border-goldAccent/30 flex items-center justify-center text-goldAccent font-bold text-sm mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-goldAccent/15 border border-goldAccent/40 flex items-center justify-center text-goldBright font-bold text-sm mb-4 shadow-[0_0_10px_rgba(229,169,60,0.25)]">
                             06
                         </div>
                         <h4 class="text-white font-bold text-lg mb-2 leading-snug">Вернутся вдохновение и лёгкость</h4>
-                        <p class="text-gray-300 font-light text-sm leading-relaxed">
+                        <p class="text-[#cfbfa8] font-light text-sm leading-relaxed">
                             Появляется подъём, интерес к жизни и желание творить.
                         </p>
                     </div>
@@ -286,14 +301,14 @@
             </div>
 
             <!-- Итоговая строка -->
-            <div class="text-center max-w-2xl mx-auto p-6 rounded-2xl bg-goldAccent/10 border border-goldAccent/30 mb-8">
-                <p class="text-lg md:text-xl font-semibold text-goldLight tracking-wide">
+            <div class="text-center max-w-2xl mx-auto p-6 rounded-2xl bg-[#3a2c1d]/80 border border-goldAccent/40 mb-8 shadow-xl">
+                <p class="text-lg md:text-xl font-semibold text-goldBright tracking-wide text-glow-gold">
                     Ты просто начинаешь жить как архитектор, который сам выбирает, что строить.
                 </p>
             </div>
 
             <div class="text-center">
-                <button class="open-modal-btn inline-block bg-gradient-to-r from-goldAccent to-[#d49432] text-black font-extrabold py-4 px-10 rounded-xl uppercase tracking-wider transition transform hover:scale-105 shadow-[0_0_20px_rgba(229,169,60,0.4)]">
+                <button class="open-modal-btn inline-block bg-gradient-to-r from-goldBright via-goldAccent to-[#c18221] text-[#1a1208] font-extrabold py-4 px-10 rounded-xl uppercase tracking-wider transition transform hover:scale-105 shadow-[0_0_25px_rgba(245,197,99,0.45)]">
                     ПРИСОЕДИНИТЬСЯ К КУРСУ
                 </button>
             </div>
@@ -302,27 +317,27 @@
     </section>
 
     <!-- БЛОК 4: АВТОР КУРСА -->
-    <section class="py-20 px-4 max-w-5xl mx-auto relative z-10 border-b border-goldAccent/15">
+    <section class="py-20 px-4 max-w-5xl mx-auto relative z-10 border-b border-goldAccent/20">
         <div class="flex flex-col md:flex-row items-center gap-10">
             
             <div class="w-full md:w-[45%]">
                 <div class="relative group">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-goldAccent to-[#b87d20] rounded-3xl blur-md opacity-40 group-hover:opacity-75 transition duration-500"></div>
+                    <div class="absolute -inset-1 bg-gradient-to-r from-goldBright via-goldAccent to-[#9c671a] rounded-3xl blur-md opacity-40 group-hover:opacity-70 transition duration-500"></div>
                     <img src="author.jpg" alt="Надежда — Автор курса" class="relative w-full aspect-square md:aspect-[4/5] object-cover rounded-3xl border border-goldAccent/40 shadow-2xl">
                 </div>
             </div>
             
-            <div class="w-full md:w-[55%] glass-card p-6 md:p-8 rounded-3xl border border-goldAccent/25">
-                <div class="inline-block text-goldAccent border border-goldAccent/40 bg-goldAccent/10 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+            <div class="w-full md:w-[55%] glass-card p-6 md:p-8 rounded-3xl">
+                <div class="inline-block text-goldBright border border-goldAccent/40 bg-goldAccent/10 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 shadow-[0_0_10px_rgba(229,169,60,0.2)]">
                     Автор курса
                 </div>
                 
-                <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">Надежда</h3>
-                <p class="text-goldLight font-medium text-base md:text-lg mb-6 italic">
+                <h3 class="text-2xl md:text-3xl font-extrabold text-white mb-2">Надежда</h3>
+                <p class="text-goldBright font-medium text-base md:text-lg mb-6 italic text-glow-gold">
                     «Я прошла этот путь сама. Я сама свой кейс.»
                 </p>
                 
-                <div class="space-y-4 text-gray-300 font-light text-sm md:text-base leading-relaxed">
+                <div class="space-y-4 text-[#e0cfbb] font-light text-sm md:text-base leading-relaxed">
                     <p>Привет, я Надежда. Я не просто рассказываю, как строить свою реальность. Я прошла этот путь сама.</p>
                     
                     <p>Раньше я жила совсем по-другому: [1-2 предложения о том, как это было. Какое было состояние, что чувствовала, как выглядела жизнь].</p>
@@ -341,15 +356,15 @@
     </section>
 
     <!-- БЛОК 5: ПРОГРАММА КУРСА -->
-    <section class="py-20 px-4 relative z-10 border-b border-goldAccent/15 bg-black/40">
+    <section class="py-20 px-4 relative z-10 border-b border-goldAccent/20 bg-[#2b2016]/50">
         <div class="max-w-4xl mx-auto">
             
             <div class="text-center mb-16">
-                <div class="text-xs uppercase tracking-widest text-goldAccent font-semibold mb-2">Пошаговый план</div>
-                <h2 class="text-3xl md:text-5xl font-extrabold text-white tracking-wider uppercase mb-4">
-                    Программа <span class="text-goldAccent text-glow-gold">курса</span>
+                <div class="text-xs uppercase tracking-widest text-goldBright font-bold mb-2">Пошаговый план</div>
+                <h2 class="text-3xl md:text-5xl font-extrabold uppercase tracking-wider mb-4 gold-gradient-text drop-shadow">
+                    Программа курса
                 </h2>
-                <p class="text-gray-300 text-sm md:text-base font-light max-w-2xl mx-auto leading-relaxed">
+                <p class="text-[#d8c5ad] text-sm md:text-base font-light max-w-2xl mx-auto leading-relaxed">
                     Пять дней, пять уроков. В каждом ты делаешь шаг от точки А, где ты сейчас, к точке Б, где хочешь быть.
                 </p>
             </div>
@@ -357,75 +372,75 @@
             <div class="flex flex-col gap-6 text-left mb-16">
                 
                 <!-- День 1 -->
-                <div class="glass-card p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start hover:border-goldAccent/60 transition duration-300 relative group">
-                    <div class="shrink-0 flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl border border-goldAccent/40 bg-goldAccent/10 text-goldAccent font-extrabold text-lg md:text-xl shadow-[0_0_15px_rgba(229,169,60,0.2)]">
+                <div class="glass-card p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start transition duration-300 relative group">
+                    <div class="shrink-0 flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl border border-goldAccent/50 bg-goldAccent/15 text-goldBright font-extrabold text-lg md:text-xl shadow-[0_0_15px_rgba(245,197,99,0.3)]">
                         ДЕНЬ 1
                     </div>
                     <div>
                         <h4 class="text-white font-bold text-xl mb-2 tracking-wide text-glow-gold">
                             День 1. Как формируется реальность
                         </h4>
-                        <p class="text-gray-300 font-light text-sm md:text-base leading-relaxed">
+                        <p class="text-[#d5c5b0] font-light text-sm md:text-base leading-relaxed">
                             Главный принцип курса: ты сам формируешь свою реальность своими мыслями, чувствами и тем, что хранится внутри. Разбираем, как вытесненные части участвуют в событиях, почему важно замечать свои эмоции и как перейти от ощущения «минного поля» к позиции игрока, который влияет на ход игры. В конце первая практика в наушниках: ты берёшь ответственность за свою жизнь в свои руки.
                         </p>
                     </div>
                 </div>
 
                 <!-- День 2 -->
-                <div class="glass-card p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start hover:border-goldAccent/60 transition duration-300 relative group">
-                    <div class="shrink-0 flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl border border-goldAccent/40 bg-goldAccent/10 text-goldAccent font-extrabold text-lg md:text-xl shadow-[0_0_15px_rgba(229,169,60,0.2)]">
+                <div class="glass-card p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start transition duration-300 relative group">
+                    <div class="shrink-0 flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl border border-goldAccent/50 bg-goldAccent/15 text-goldBright font-extrabold text-lg md:text-xl shadow-[0_0_15px_rgba(245,197,99,0.3)]">
                         ДЕНЬ 2
                     </div>
                     <div>
                         <h4 class="text-white font-bold text-xl mb-2 tracking-wide text-glow-gold">
                             День 2. Внутренняя реальность подсознания
                         </h4>
-                        <p class="text-gray-300 font-light text-sm md:text-base leading-relaxed">
+                        <p class="text-[#d5c5b0] font-light text-sm md:text-base leading-relaxed">
                             То, что заложено внутри тебя: как ты себя ощущаешь и чего считаешь себя достойным. Эта внутренняя картинка отражается на работе, клиентах, теле и отношениях, и от неё зависит, какие люди и события приходят в твою жизнь. Видим свою точку А и то, что удерживает тебя на месте.
                         </p>
                     </div>
                 </div>
 
                 <!-- День 3 -->
-                <div class="glass-card p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start hover:border-goldAccent/60 transition duration-300 relative group">
-                    <div class="shrink-0 flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl border border-goldAccent/40 bg-goldAccent/10 text-goldAccent font-extrabold text-lg md:text-xl shadow-[0_0_15px_rgba(229,169,60,0.2)]">
+                <div class="glass-card p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start transition duration-300 relative group">
+                    <div class="shrink-0 flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl border border-goldAccent/50 bg-goldAccent/15 text-goldBright font-extrabold text-lg md:text-xl shadow-[0_0_15px_rgba(245,197,99,0.3)]">
                         ДЕНЬ 3
                     </div>
                     <div>
                         <h4 class="text-white font-bold text-xl mb-2 tracking-wide text-glow-gold">
                             День 3. Внешняя реальность подсознания
                         </h4>
-                        <p class="text-gray-300 font-light text-sm md:text-base leading-relaxed">
+                        <p class="text-[#d5c5b0] font-light text-sm md:text-base leading-relaxed">
                             То, что отвечает за движение вовне: бизнес, масштаб, видение будущего, проявленность. Видим свою точку Б, почему ты хочешь перемен и одновременно им сопротивляешься, и как соединить внутреннее и внешнее, чтобы двигаться к желаемому с ощущением целостности.
                         </p>
                     </div>
                 </div>
 
                 <!-- День 4 -->
-                <div class="glass-card p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start hover:border-goldAccent/60 transition duration-300 relative group">
-                    <div class="shrink-0 flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl border border-goldAccent/40 bg-goldAccent/10 text-goldAccent font-extrabold text-lg md:text-xl shadow-[0_0_15px_rgba(229,169,60,0.2)]">
+                <div class="glass-card p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start transition duration-300 relative group">
+                    <div class="shrink-0 flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl border border-goldAccent/50 bg-goldAccent/15 text-goldBright font-extrabold text-lg md:text-xl shadow-[0_0_15px_rgba(245,197,99,0.3)]">
                         ДЕНЬ 4
                     </div>
                     <div>
                         <h4 class="text-white font-bold text-xl mb-2 tracking-wide text-glow-gold">
                             День 4. Повторы, контракты родовой системы и божественная иерархия
                         </h4>
-                        <p class="text-gray-300 font-light text-sm md:text-base leading-relaxed">
+                        <p class="text-[#d5c5b0] font-light text-sm md:text-base leading-relaxed">
                             Практический день. Находим сценарии, которые повторяются в твоей жизни и пришли из семьи. Разбираем «контракт» с родовой системой: убеждения, с которыми человек соглашается при рождении, например «деньги это зло», и как их менять. Знакомимся с законом иерархии: почему его нарушение ломает результат и как строить успех без потерь в здоровье, деньгах и отношениях.
                         </p>
                     </div>
                 </div>
 
                 <!-- День 5 -->
-                <div class="glass-card p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start hover:border-goldAccent/60 transition duration-300 relative group">
-                    <div class="shrink-0 flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl border border-goldAccent/40 bg-goldAccent/10 text-goldAccent font-extrabold text-lg md:text-xl shadow-[0_0_15px_rgba(229,169,60,0.2)]">
+                <div class="glass-card p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start transition duration-300 relative group">
+                    <div class="shrink-0 flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl border border-goldAccent/50 bg-goldAccent/15 text-goldBright font-extrabold text-lg md:text-xl shadow-[0_0_15px_rgba(245,197,99,0.3)]">
                         ДЕНЬ 5
                     </div>
                     <div>
                         <h4 class="text-white font-bold text-xl mb-2 tracking-wide text-glow-gold">
                             День 5. Переход на новый уровень
                         </h4>
-                        <p class="text-gray-300 font-light text-sm md:text-base leading-relaxed">
+                        <p class="text-[#d5c5b0] font-light text-sm md:text-base leading-relaxed">
                             Финальный день. Закрепляем изменения и фиксируем новое состояние: отпускаем старое и входим в новое, в котором хочется жить и творить. Смотрим, что делать дальше и как интегрировать єто в реальную жизнь.
                         </p>
                     </div>
@@ -434,7 +449,7 @@
             </div>
             
             <div class="text-center">
-                <button class="open-modal-btn inline-block w-full md:w-auto bg-gradient-to-r from-goldAccent to-[#d49432] text-black font-extrabold py-4 px-12 rounded-xl uppercase tracking-wider transition transform hover:scale-105 shadow-[0_0_25px_rgba(229,169,60,0.45)]">
+                <button class="open-modal-btn inline-block w-full md:w-auto bg-gradient-to-r from-goldBright via-goldAccent to-[#c18221] text-[#1a1208] font-extrabold py-4 px-12 rounded-xl uppercase tracking-wider transition transform hover:scale-105 shadow-[0_0_25px_rgba(245,197,99,0.45)]">
                     ЗАБРОНИРОВАТЬ МЕСТО НА КУРСЕ
                 </button>
             </div>
@@ -442,13 +457,13 @@
     </section>
 
     <!-- БЛОК 6: ВІДГУКИ -->
-    <section class="py-20 px-4 overflow-hidden border-b border-goldAccent/15 relative z-10 bg-black/50">
+    <section class="py-20 px-4 overflow-hidden border-b border-goldAccent/20 relative z-10 bg-[#1e160e]/60">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-12">
-                <div class="text-xs uppercase tracking-widest text-goldAccent font-semibold mb-2">Отзывы</div>
+                <div class="text-xs uppercase tracking-widest text-goldBright font-bold mb-2">Отзывы</div>
                 <h2 class="text-2xl md:text-4xl font-extrabold uppercase text-white">
                     Что говорят мои клиенты <br class="md:hidden">
-                    <span class="text-goldAccent text-glow-gold">о работе со мной</span>
+                    <span class="gold-gradient-text">о работе со мной</span>
                 </h2>
             </div>
             
@@ -457,37 +472,37 @@
                     <div class="swiper-wrapper">
                         
                         <div class="swiper-slide flex justify-center">
-                            <div class="w-[280px] h-[400px] md:w-[320px] md:h-[450px] glass-card rounded-2xl flex items-center justify-center p-2 shadow-lg transition-transform hover:scale-[1.02] border border-goldAccent/30">
+                            <div class="w-[280px] h-[400px] md:w-[320px] md:h-[450px] glass-card rounded-2xl flex items-center justify-center p-2 shadow-lg transition-transform hover:scale-[1.02]">
                                 <img src="v1.jpg" alt="Отзыв 1" class="max-w-full max-h-full object-contain cursor-pointer review-img rounded-xl">
                             </div>
                         </div>
 
                         <div class="swiper-slide flex justify-center">
-                            <div class="w-[280px] h-[400px] md:w-[320px] md:h-[450px] glass-card rounded-2xl flex items-center justify-center p-2 shadow-lg transition-transform hover:scale-[1.02] border border-goldAccent/30">
+                            <div class="w-[280px] h-[400px] md:w-[320px] md:h-[450px] glass-card rounded-2xl flex items-center justify-center p-2 shadow-lg transition-transform hover:scale-[1.02]">
                                 <img src="v2.jpg" alt="Отзыв 2" class="max-w-full max-h-full object-contain cursor-pointer review-img rounded-xl">
                             </div>
                         </div>
 
                         <div class="swiper-slide flex justify-center">
-                            <div class="w-[280px] h-[400px] md:w-[320px] md:h-[450px] glass-card rounded-2xl flex items-center justify-center p-2 shadow-lg transition-transform hover:scale-[1.02] border border-goldAccent/30">
+                            <div class="w-[280px] h-[400px] md:w-[320px] md:h-[450px] glass-card rounded-2xl flex items-center justify-center p-2 shadow-lg transition-transform hover:scale-[1.02]">
                                 <img src="v3.jpg" alt="Отзыв 3" class="max-w-full max-h-full object-contain cursor-pointer review-img rounded-xl">
                             </div>
                         </div>
 
                         <div class="swiper-slide flex justify-center">
-                            <div class="w-[280px] h-[400px] md:w-[320px] md:h-[450px] glass-card rounded-2xl flex items-center justify-center p-2 shadow-lg transition-transform hover:scale-[1.02] border border-goldAccent/30">
+                            <div class="w-[280px] h-[400px] md:w-[320px] md:h-[450px] glass-card rounded-2xl flex items-center justify-center p-2 shadow-lg transition-transform hover:scale-[1.02]">
                                 <img src="v4.jpg" alt="Отзыв 4" class="max-w-full max-h-full object-contain cursor-pointer review-img rounded-xl">
                             </div>
                         </div>
 
                         <div class="swiper-slide flex justify-center">
-                            <div class="w-[280px] h-[400px] md:w-[320px] md:h-[450px] glass-card rounded-2xl flex items-center justify-center p-2 shadow-lg transition-transform hover:scale-[1.02] border border-goldAccent/30">
+                            <div class="w-[280px] h-[400px] md:w-[320px] md:h-[450px] glass-card rounded-2xl flex items-center justify-center p-2 shadow-lg transition-transform hover:scale-[1.02]">
                                 <img src="v5.jpg" alt="Отзыв 5" class="max-w-full max-h-full object-contain cursor-pointer review-img rounded-xl">
                             </div>
                         </div>
 
                         <div class="swiper-slide flex justify-center">
-                            <div class="w-[280px] h-[400px] md:w-[320px] md:h-[450px] glass-card rounded-2xl flex items-center justify-center p-2 shadow-lg transition-transform hover:scale-[1.02] border border-goldAccent/30">
+                            <div class="w-[280px] h-[400px] md:w-[320px] md:h-[450px] glass-card rounded-2xl flex items-center justify-center p-2 shadow-lg transition-transform hover:scale-[1.02]">
                                 <img src="v6.jpg" alt="Отзыв 6" class="max-w-full max-h-full object-contain cursor-pointer review-img rounded-xl">
                             </div>
                         </div>
@@ -501,57 +516,57 @@
     </section>
 
     <!-- ПОДВАЛ -->
-    <footer class="py-8 text-center border-t border-goldAccent/20 text-gray-400 text-xs tracking-wider uppercase bg-[#0b0a09]/90 backdrop-blur-md relative z-10">
+    <footer class="py-8 text-center border-t border-goldAccent/20 text-[#a8947b] text-xs tracking-wider uppercase bg-[#1a120a]/90 backdrop-blur-md relative z-10">
         <p>© 2026 | Архитектор своей реальности. Все права защищены</p>
     </footer>
 
-    <!-- POP-UP МОДАЛЬНОЕ ОКНО С ФОРМОЙ ЗАПИСИ И ОПЛАТЫ -->
-    <div id="order-modal" class="fixed inset-0 z-[200] bg-black/90 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4 backdrop-blur-md">
-        <div class="relative glass-card p-6 md:p-8 rounded-3xl w-full max-w-[480px] border border-goldAccent/50 gold-shadow transform transition-all">
-            <button id="close-modal" class="absolute top-4 right-5 text-gray-400 hover:text-goldAccent text-3xl font-light focus:outline-none transition">&times;</button>
+    <!-- POP-UP МОДАЛЬНОЕ ОКНО С ФОРМОЙ ЗАПИСИ И ОПЛАТЫ (БЕЖЕВО-ЗОЛОТОЙ ЛЮКС) -->
+    <div id="order-modal" class="fixed inset-0 z-[200] bg-black/85 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4 backdrop-blur-md">
+        <div class="relative glass-card p-6 md:p-8 rounded-3xl w-full max-w-[480px] border border-goldAccent/60 gold-shadow transform transition-all bg-[#2c2015]/95">
+            <button id="close-modal" class="absolute top-4 right-5 text-gray-400 hover:text-goldBright text-3xl font-light focus:outline-none transition">&times;</button>
             
             <h3 class="text-xl md:text-2xl font-extrabold text-center mb-1 uppercase text-white tracking-wide">
                 ЗАБРОНИРОВАТЬ МЕСТО
             </h3>
-            <p class="text-center text-gray-300 text-xs md:text-sm mb-6 font-light">
+            <p class="text-center text-[#d0bfab] text-xs md:text-sm mb-6 font-light">
                 Введите данные для участия в мини-курсе
             </p>
             
             <form id="popupForm" class="space-y-3.5" novalidate>
                 <div>
-                    <label class="block text-[10px] md:text-xs text-gray-300 uppercase tracking-wider mb-1 whitespace-nowrap">Ваше имя</label>
-                    <input type="text" id="pop-name" placeholder="Например: Анна" class="w-full bg-black/60 border border-gray-700 focus:border-goldAccent rounded-xl px-4 py-3 text-white focus:outline-none transition">
+                    <label class="block text-[10px] md:text-xs text-[#c9b7a3] uppercase tracking-wider mb-1 font-semibold whitespace-nowrap">Ваше имя</label>
+                    <input type="text" id="pop-name" placeholder="Например: Анна" class="w-full bg-[#1e150d] border border-goldAccent/30 focus:border-goldBright rounded-xl px-4 py-3 text-white focus:outline-none transition">
                     <span class="error-message" id="error-name">Минимум 3 символа</span>
                 </div>
                 
                 <div>
-                    <label class="block text-[10px] md:text-xs text-gray-300 uppercase tracking-wider mb-1 whitespace-nowrap">Номер телефона</label>
-                    <input type="tel" id="pop-phone" placeholder="+380..." class="w-full bg-black/60 border border-gray-700 focus:border-goldAccent rounded-xl px-4 py-3 text-white focus:outline-none transition">
+                    <label class="block text-[10px] md:text-xs text-[#c9b7a3] uppercase tracking-wider mb-1 font-semibold whitespace-nowrap">Номер телефона</label>
+                    <input type="tel" id="pop-phone" placeholder="+380..." class="w-full bg-[#1e150d] border border-goldAccent/30 focus:border-goldBright rounded-xl px-4 py-3 text-white focus:outline-none transition">
                     <span class="error-message" id="error-phone">Введите корректный номер телефона</span>
                 </div>
 
                 <div>
-                    <label class="block text-[10px] md:text-xs text-gray-300 uppercase tracking-wider mb-1 whitespace-nowrap">Ваш Telegram (ник или номер)</label>
-                    <input type="text" id="pop-telegram" placeholder="@username" class="w-full bg-black/60 border border-gray-700 focus:border-goldAccent rounded-xl px-4 py-3 text-white focus:outline-none transition">
+                    <label class="block text-[10px] md:text-xs text-[#c9b7a3] uppercase tracking-wider mb-1 font-semibold whitespace-nowrap">Ваш Telegram (ник или номер)</label>
+                    <input type="text" id="pop-telegram" placeholder="@username" class="w-full bg-[#1e150d] border border-goldAccent/30 focus:border-goldBright rounded-xl px-4 py-3 text-white focus:outline-none transition">
                     <span class="error-message" id="error-telegram">Минимум 3 символа</span>
                 </div>
                 
                 <div class="pt-1">
-                    <div class="flex justify-between items-center bg-black/40 border border-goldAccent/30 rounded-xl p-3.5">
-                        <span class="text-gray-300 uppercase tracking-wider text-xs font-semibold">К оплате:</span>
+                    <div class="flex justify-between items-center bg-[#1e150d]/80 border border-goldAccent/35 rounded-xl p-3.5 shadow-inner">
+                        <span class="text-[#c9b7a3] uppercase tracking-wider text-xs font-bold">К оплате:</span>
                         <div class="flex items-baseline gap-2.5">
-                            <span class="text-gray-500 line-through text-sm">100 €</span>
-                            <span class="text-goldAccent font-extrabold text-2xl leading-none">29 €</span>
+                            <span class="text-[#8c7a65] line-through text-sm">100 €</span>
+                            <span class="text-goldBright font-extrabold text-2xl leading-none drop-shadow-[0_0_10px_rgba(245,197,99,0.4)]">29 €</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-black/40 border border-white/5 rounded-xl p-3 text-[11px] text-gray-400 leading-relaxed text-center">
+                <div class="bg-[#1e150d]/60 border border-goldAccent/15 rounded-xl p-3 text-[11px] text-[#c0b09d] leading-relaxed text-center">
                     Доступ к учебным материалам открывается сразу после оплаты.
                 </div>
                 
                 <div class="pt-1">
-                    <button type="submit" class="w-full bg-gradient-to-r from-goldAccent to-[#d49432] text-black font-extrabold py-4 rounded-xl uppercase tracking-wider transition transform active:scale-95 shadow-[0_0_20px_rgba(229,169,60,0.4)]">
+                    <button type="submit" class="w-full bg-gradient-to-r from-goldBright via-goldAccent to-[#c18221] text-[#1c1309] font-extrabold py-4 rounded-xl uppercase tracking-wider transition transform active:scale-95 shadow-[0_0_20px_rgba(245,197,99,0.45)]">
                         ПЕРЕЙТИ К ОПЛАТЕ
                     </button>
                 </div>
@@ -561,7 +576,7 @@
 
     <!-- LIGHTBOX ДЛЯ ФОТО ОТЗЫВОВ -->
     <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden opacity-0 transition-opacity duration-300">
-        <button id="close-lightbox" class="absolute top-4 right-6 text-gray-400 hover:text-goldAccent text-5xl font-light z-[110] transition">&times;</button>
+        <button id="close-lightbox" class="absolute top-4 right-6 text-gray-400 hover:text-goldBright text-5xl font-light z-[110] transition">&times;</button>
         <div class="w-full h-full flex items-center justify-center p-4 overflow-auto">
             <img id="lightbox-img" src="" class="max-w-[95vw] max-h-[90vh] object-contain cursor-zoom-out rounded-lg shadow-2xl" alt="Увеличенный отзыв">
         </div>
@@ -570,7 +585,7 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
     <script>
-        // --- 1. ТАЙМЕР (ЧЁТКИЙ ОТСЧЁТ СЕКУНД) ---
+        // --- 1. ТАЙМЕР ---
         let time = 15 * 60; 
         const minsEl = document.getElementById('mins');
         const secsEl = document.getElementById('secs');
