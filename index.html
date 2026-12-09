@@ -107,18 +107,31 @@
         .input-error + .error-message { display: block; }
     </style>
 
-    <!-- МЕТА-ПИКСЕЛЬ -->
+    <!-- МЕТА-ПИКСЕЛЬ: загружается только после согласия на cookie (GDPR) -->
     <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2118340622444832');
-    fbq('track', 'PageView');
+    var COOKIE_CONSENT_KEY = 'cookie_consent_v1';
+    var COOKIE_CONSENT_DAYS = 180;
+    function getCookieConsent() {
+        try {
+            var c = JSON.parse(localStorage.getItem(COOKIE_CONSENT_KEY));
+            if (!c || !c.ts || (Date.now() - c.ts) > COOKIE_CONSENT_DAYS * 864e5) return null;
+            return c.value;
+        } catch (e) { return null; }
+    }
+    function loadMetaPixel() {
+        if (window.fbq) return;
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '2118340622444832');
+        fbq('track', 'PageView');
+    }
+    if (getCookieConsent() === 'accepted') loadMetaPixel();
     </script>
 </head>
 <body class="font-sans antialiased selection:bg-goldAccent selection:text-black pb-24 md:pb-0 relative overflow-x-hidden"> 
@@ -505,6 +518,7 @@
         <p class="mt-3 normal-case tracking-normal text-[13px] flex flex-wrap justify-center gap-x-5 gap-y-2">
             <a href="/oferta.html" class="text-goldMuted hover:text-goldBright underline-offset-4 hover:underline transition">Договор публичной оферты</a>
             <a href="/privacy.html" class="text-goldMuted hover:text-goldBright underline-offset-4 hover:underline transition">Политика конфиденциальности</a>
+            <button type="button" id="open-cookie-settings" class="text-goldMuted hover:text-goldBright underline-offset-4 hover:underline transition">Настройки cookie</button>
         </p>
     </footer>
 
@@ -553,6 +567,14 @@
                     Доступ к учебным материалам открывается сразу после оплаты.
                 </div>
                 
+                <div>
+                    <label for="pop-consent" class="flex items-start gap-2.5 text-[12px] text-[#c0b09d] leading-snug cursor-pointer select-none">
+                        <input type="checkbox" id="pop-consent" class="mt-0.5 h-4 w-4 shrink-0 accent-[#e5a93c] cursor-pointer">
+                        <span>Я принимаю условия <a href="/oferta.html" target="_blank" rel="noopener" class="text-goldBright underline underline-offset-2">договора публичной оферты</a> и <a href="/privacy.html" target="_blank" rel="noopener" class="text-goldBright underline underline-offset-2">политики конфиденциальности</a></span>
+                    </label>
+                    <span class="error-message" id="error-consent">Чтобы перейти к оплате, отметьте согласие с офертой и политикой</span>
+                </div>
+
                 <div class="pt-1">
                     <button type="submit" class="w-full bg-gradient-to-r from-goldBright via-goldAccent to-[#c18221] text-[#1c1309] font-extrabold py-4 rounded-xl uppercase tracking-wider transition transform active:scale-95 shadow-[0_0_20px_rgba(245,197,99,0.45)]">
                         ПЕРЕЙТИ К ОПЛАТЕ
@@ -690,6 +712,13 @@
                 showError(phoneInput);
             } else { clearError(phoneInput); }
 
+            const consentInput = document.getElementById('pop-consent');
+            const consentError = document.getElementById('error-consent');
+            if (!consentInput.checked) {
+                consentError.style.display = 'block';
+                isValid = false;
+            } else { consentError.style.display = ''; }
+
             if (isValid) {
                 submitBtn.innerText = 'ОБРАБОТКА...';
                 submitBtn.disabled = true;
@@ -701,6 +730,7 @@
                 formData.append('name', nameInput.value.trim());
                 formData.append('phone', phoneInput.value.trim());
                 formData.append('telegram', tgInput.value.trim()); 
+                formData.append('offer_accepted', new Date().toISOString());
                 
                 const utms = getUTMs();
                 formData.append('utm_source', utms.utm_source);
@@ -729,6 +759,38 @@
                 input.classList.remove('input-error');
             });
         });
+    </script>
+    <!-- БАННЕР COOKIE (GDPR) -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-[150] p-3 md:p-5 hidden" role="dialog" aria-live="polite" aria-label="Согласие на cookie">
+        <div class="max-w-[720px] mx-auto bg-[#2c2015]/98 border border-goldAccent/50 rounded-2xl p-4 md:p-5 shadow-[0_-5px_30px_rgba(0,0,0,0.6)] backdrop-blur-md">
+            <p class="text-[13px] text-[#d0bfab] leading-relaxed mb-3.5">
+                Мы используем необходимые cookie для работы сайта и оплаты. С вашего согласия мы также используем рекламные cookie и пиксель Meta, чтобы измерять эффективность рекламы. Выбор сохраняется на 6 месяцев, изменить его можно в любой момент через «Настройки cookie» внизу страницы. Подробнее в <a href="/privacy.html" class="text-goldBright underline underline-offset-2">политике конфиденциальности</a>.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button type="button" id="cookie-reject" class="flex-1 border border-goldAccent/60 text-goldBright font-bold py-3 rounded-xl uppercase tracking-wider text-xs transition hover:bg-goldAccent/10">Только необходимые</button>
+                <button type="button" id="cookie-accept" class="flex-1 border border-goldAccent/60 text-goldBright font-bold py-3 rounded-xl uppercase tracking-wider text-xs transition hover:bg-goldAccent/10">Принять все</button>
+            </div>
+        </div>
+    </div>
+    <script>
+    (function() {
+        var banner = document.getElementById('cookie-banner');
+        function showBanner() { banner.classList.remove('hidden'); }
+        function hideBanner() { banner.classList.add('hidden'); }
+        function save(value) {
+            try { localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify({ value: value, ts: Date.now() })); } catch (e) {}
+        }
+        document.getElementById('cookie-accept').addEventListener('click', function() {
+            save('accepted'); hideBanner(); loadMetaPixel();
+        });
+        document.getElementById('cookie-reject').addEventListener('click', function() {
+            var wasAccepted = getCookieConsent() === 'accepted';
+            save('rejected'); hideBanner();
+            if (wasAccepted) location.reload();
+        });
+        document.getElementById('open-cookie-settings').addEventListener('click', showBanner);
+        if (getCookieConsent() === null) showBanner();
+    })();
     </script>
 </body>
 </html>
