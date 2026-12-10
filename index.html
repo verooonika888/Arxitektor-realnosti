@@ -677,7 +677,9 @@
             return {
                 utm_source: urlParams.get('utm_source') || '',
                 utm_medium: urlParams.get('utm_medium') || '',
-                utm_campaign: urlParams.get('utm_campaign') || ''
+                utm_campaign: urlParams.get('utm_campaign') || '',
+                utm_content: urlParams.get('utm_content') || '',
+                utm_term: urlParams.get('utm_term') || ''
             };
         }
 
@@ -744,6 +746,8 @@
                 formData.append('utm_source', utms.utm_source);
                 formData.append('utm_medium', utms.utm_medium);
                 formData.append('utm_campaign', utms.utm_campaign);
+                formData.append('utm_content', utms.utm_content);
+                formData.append('utm_term', utms.utm_term);
 
                 const goToPayment = () => {
                     if (paymentURL) {
