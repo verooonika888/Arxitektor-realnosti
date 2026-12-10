@@ -730,7 +730,11 @@
                 const paymentURL = '';
                 // =====================
 
+                // ID заявки: по нему оплата в Stripe связывается со строкой в таблице
+                const leadId = 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
                 const formData = new FormData();
+                formData.append('lead_id', leadId);
                 formData.append('name', nameInput.value.trim());
                 formData.append('phone', phoneInput.value.trim());
                 formData.append('telegram', tgInput.value.trim()); 
@@ -743,7 +747,9 @@
 
                 const goToPayment = () => {
                     if (paymentURL) {
-                        window.location.href = paymentURL;
+                        const url = new URL(paymentURL);
+                        url.searchParams.set('client_reference_id', leadId);
+                        window.location.href = url.toString();
                     } else {
                         submitBtn.innerText = 'ОПЛАТА СКОРО БУДЕТ ДОСТУПНА';
                     }
