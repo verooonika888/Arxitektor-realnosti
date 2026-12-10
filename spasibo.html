@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Спасибо за оплату | Архитектор своей реальности</title>
+    <meta name="robots" content="noindex">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 24px 16px;
+            font-family: 'Montserrat', sans-serif; color: #fdf6ea;
+            background: linear-gradient(180deg, #2a1f16 0%, #35271a 50%, #20170f 100%) fixed;
+            background-color: #251c14;
+            -webkit-font-smoothing: antialiased;
+        }
+        .card {
+            width: 100%; max-width: 560px; text-align: center;
+            padding: 40px 24px;
+            background: rgba(46,35,24,.72); backdrop-filter: blur(16px);
+            border: 1px solid rgba(245,205,115,.4); border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(18,12,7,.45), 0 0 40px rgba(229,169,60,.12), inset 0 1px 1px rgba(255,235,175,.15);
+        }
+        @media (min-width: 768px) { .card { padding: 52px 48px; } }
+        .icon {
+            width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #ffd875, #e5a93c 60%, #c18221);
+            color: #1c1309; font-size: 32px; font-weight: 800;
+            box-shadow: 0 0 25px rgba(245,197,99,.45);
+        }
+        .label { color: #e5a93c; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 10px; }
+        h1 {
+            font-size: clamp(24px, 5vw, 32px); line-height: 1.25; font-weight: 800; margin: 0 0 18px;
+            background: linear-gradient(135deg, #fff3cf 0%, #ffd875 35%, #e5a93c 70%, #b87b1e 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        p { font-size: 15px; line-height: 1.7; color: #eadcc6; margin: 0 0 14px; }
+        .btn {
+            display: block; width: 100%; margin: 26px 0 8px; padding: 16px 20px;
+            background: linear-gradient(90deg, #f5c563, #e5a93c, #c18221);
+            color: #1c1309; font-weight: 800; font-size: 15px; letter-spacing: .08em; text-transform: uppercase;
+            text-decoration: none; border-radius: 14px;
+            box-shadow: 0 0 20px rgba(245,197,99,.45);
+        }
+        .btn:active { transform: scale(.98); }
+        .note {
+            margin-top: 22px; padding: 14px; border-radius: 14px;
+            background: rgba(30,21,13,.6); border: 1px solid rgba(229,169,60,.18);
+            font-size: 13px; color: #c0b09d;
+        }
+        .hidden { display: none; }
+        .back { display: inline-block; margin-top: 22px; color: #ffd875; font-size: 13px; text-decoration: none; }
+        .back:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="icon" aria-hidden="true">✓</div>
+        <p class="label">Оплата прошла</p>
+        <h1>Спасибо! Добро пожаловать на курс «Архитектор своей реальности»</h1>
+        <p>Твоя оплата получена. Впереди пять дней и пять уроков, в которых ты шаг за шагом начнёшь строить свою реальность.</p>
+
+        <a id="course-btn" class="btn hidden" href="#" rel="noopener">Перейти к курсу</a>
+
+        <p id="access-wait" class="note">Ссылка на доступ к урокам придёт на email, указанный при оплате, в течение нескольких минут. Если письма нет, проверь папку «Спам» или напиши нам в Telegram.</p>
+
+        <a class="back" href="/">← Вернуться на сайт</a>
+    </main>
+
+    <script>
+        // Ссылка на продукт в Zenedu. Когда она будет, вставить сюда — кнопка «Перейти к курсу» появится сама.
+        const COURSE_URL = '';
+
+        if (COURSE_URL) {
+            const btn = document.getElementById('course-btn');
+            btn.href = COURSE_URL;
+            btn.classList.remove('hidden');
+            document.getElementById('access-wait').textContent = 'Если кнопка не открывается, напиши нам в Telegram, и мы поможем.';
+        }
+    </script>
+</body>
+</html>
