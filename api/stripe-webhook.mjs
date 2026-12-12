@@ -3,6 +3,12 @@
 //   STRIPE_WEBHOOK_SECRET  — секрет подписи вебхука из Stripe (whsec_...)
 //   APPS_SCRIPT_URL        — ссылка /exec скрипта таблицы
 //   APPS_SCRIPT_TOKEN      — любой длинный пароль, тот же, что в свойствах скрипта (WEBHOOK_TOKEN)
+//   STRIPE_PAYMENT_LINK_ID — необязательно: ID ссылки оплаты мини-курса (plink_...).
+//                            Если задан, в таблицу идут только оплаты по этой ссылке.
+//
+// Stripe шлёт сюда ВСЕ оплаты аккаунта. В таблицу попадают только оплаты мини-курса:
+// те, что пришли с лендинга (у них есть ID заявки вида L..., client_reference_id),
+// или, если задан STRIPE_PAYMENT_LINK_ID, оплаты по этой ссылке. Остальные пропускаются.
 import crypto from 'node:crypto';
 
 const TOLERANCE_SEC = 300;
@@ -28,6 +34,14 @@ const STATUS_BY_EVENT = {
   'checkout.session.async_payment_failed': () => 'Оплата не прошла',
 };
 
+const LEAD_ID_RE = /^L[0-9a-z]{9,16}$/;
+
+function isMiniCoursePayment(s) {
+  const linkId = process.env.STRIPE_PAYMENT_LINK_ID;
+  if (linkId) return s.payment_link === linkId;
+  return LEAD_ID_RE.test(s.client_reference_id || '');
+}
+
 export async function POST(request) {
   const rawBody = await request.text();
   if (!verifyStripeSignature(rawBody, request.headers.get('stripe-signature'), process.env.STRIPE_WEBHOOK_SECRET)) {
@@ -39,6 +53,7 @@ export async function POST(request) {
   if (!toStatus) return new Response('ignored', { status: 200 });
 
   const s = event.data.object;
+  if (!isMiniCoursePayment(s)) return new Response('ignored: not mini-course', { status: 200 });
   const c = s.customer_details || {};
   const params = new URLSearchParams({
     type: 'payment',
